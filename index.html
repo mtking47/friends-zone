@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FRIENDS ZONE</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#0c0c12;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:20px;
+ background:#15151f;
+ border-bottom:1px solid #292936;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+.logo{
+ color:#b68aff;
+ font-size:24px;
+ font-weight:bold;
+}
+nav a{
+ color:#ddd;
+ text-decoration:none;
+ margin:8px;
+}
+main{max-width:650px;margin:25px auto;padding:12px}
+.card{
+ background:#191923;
+ border:1px solid #30303c;
+ border-radius:15px;
+ padding:18px;
+ margin-bottom:18px;
+}
+h2{color:#c49aff}
+input{
+ width:100%;
+ padding:13px;
+ border-radius:10px;
+ border:1px solid #444;
+ background:#252532;
+ color:white;
+ margin:10px 0;
+}
+button{
+ background:#9555e9;
+ color:white;
+ border:0;
+ border-radius:9px;
+ padding:11px 18px;
+ cursor:pointer;
+}
+button:hover{background:#7438c5}
+.post-image{
+ width:100%;
+ height:230px;
+ border-radius:10px;
+ object-fit:cover;
+ background:#292936;
+ margin-top:10px;
+}
+.small{color:#aaa;font-size:13px}
+footer{text-align:center;color:#888;padding:25px}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">FRIENDS ZONE</div>
+ <nav>
+  <a href="#">Home</a>
+  <a href="#">Profile</a>
+ </nav>
+</header>
+
+<main>
+ <div class="card">
+  <h2>Welcome to FRIENDS ZONE</h2>
+  <p>Your world. Your people.</p>
+  <p class="small">Connect • Share • Discover</p>
+ </div>
+
+ <div class="card">
+  <h3>Create a Post</h3>
+  <input id="postText" placeholder="What's on your mind?">
+  <button onclick="addPost()">Share Post</button>
+ </div>
+
+ <div id="feed">
+  <div class="card">
+   <h3>FRIENDS ZONE</h3>
+   <p>Welcome to our new social community!</p>
+   <p class="small">First Post</p>
+   <button onclick="likePost(this)">♡ Like</button>
+   <span class="small"> 0 Likes</span>
+  </div>
+ </div>
+</main>
+
+<footer>
+ © 2026 FRIENDS ZONE. All rights reserved.
+</footer>
+
+<script>
+function addPost(){
+ const input=document.getElementById("postText");
+ const text=input.value.trim();
+ if(!text){
+  alert("Please write something!");
+  return;
+ }
+ const post=document.createElement("div");
+ post.className="card";
+ const heading=document.createElement("h3");
+ heading.textContent="You";
+ const content=document.createElement("p");
+ content.textContent=text;
+ const button=document.createElement("button");
+ button.textContent="♡ Like";
+ button.onclick=function(){likePost(button)};
+ const count=document.createElement("span");
+ count.className="small";
+ count.textContent=" 0 Likes";
+ post.append(heading,content,button,count);
+ document.getElementById("feed").prepend(post);
+ input.value="";
+}
+function likePost(button){
+ const count=button.nextElementSibling;
+ const liked=button.dataset.liked==="true";
+ button.dataset.liked=String(!liked);
+ button.textContent=liked?"♡ Like":"♥ Liked";
+ let number=Number(count.textContent.match(/\d+/)[0]);
+ number+=liked?-1:1;
+ count.textContent=" "+number+" Likes";
+}
+</script>
+</body>
+</html>
