@@ -7,140 +7,92 @@
 <title>FRIENDS ZONE</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- background:#0c0c12;
- color:white;
- font-family:Arial,sans-serif;
+body{margin:0;background:#080710;color:white;font-family:Arial,sans-serif}
+header{height:75px;padding:15px 5%;display:flex;align-items:center;justify-content:space-between;background:#11101c;border-bottom:1px solid #292139}
+.logo{font-size:25px;font-weight:900;color:#bd75ff}
+header a{color:white;text-decoration:none;margin-left:20px}
+button{cursor:pointer;border:0;border-radius:30px;padding:13px 23px;color:white;background:linear-gradient(100deg,#7414ee,#bd36ff);font-weight:bold}
+.layout{display:grid;grid-template-columns:210px 1fr;min-height:90vh}
+aside{padding:25px 15px;border-right:1px solid #292139;background:#100e1a}
+.brand{text-align:center;font-size:24px;font-weight:bold;color:#bd75ff;margin-bottom:35px}
+.menu a{display:block;color:#ddd;text-decoration:none;padding:14px;margin:8px 0;border-radius:12px}
+.menu a:hover,.menu a.active{background:linear-gradient(90deg,#7715ef,#45118c);color:white}
+main{padding:25px;max-width:1200px;width:100%;margin:auto}
+.top{display:flex;gap:15px;justify-content:space-between;margin-bottom:25px}
+.search{background:#191725;border:1px solid #302742;color:white;padding:15px 20px;border-radius:30px;width:65%;font-size:15px}
+.hero{position:relative;overflow:hidden;min-height:340px;border:1px solid #54218d;border-radius:24px;padding:45px;background:radial-gradient(circle at 85% 30%,#8424e7 0,#32105e 22%,transparent 50%),linear-gradient(120deg,#171020,#080710)}
+.hero h1{font-size:clamp(35px,6vw,65px);font-weight:900;margin:10px 0;color:white}
+.hero h1 span{color:#b83aff}
+.hero p{color:#d0c6dc;font-size:18px;max-width:450px;line-height:1.6}
+.hero .moon{position:absolute;right:12%;top:35px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f2c6ff,#a43bff 50%,#4d0a99 75%);box-shadow:0 0 60px #9d27ff;opacity:.8}
+.hero-content{position:relative;z-index:1}
+.features{margin-top:35px}
+.section-title{text-align:center;font-size:27px;margin:25px 0}
+.section-title span{color:#b83aff}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.feature{background:#171321;border:1px solid #332345;border-radius:16px;padding:22px 10px;text-align:center}
+.feature b{display:block;font-size:30px;color:#bd60ff;margin-bottom:12px}
+.feature p{margin:0;font-size:14px;color:#eee}
+footer{text-align:center;padding:30px;color:#81778f}
+@media(max-width:700px){
+.layout{grid-template-columns:1fr}
+aside{display:none}
+main{padding:15px}
+.hero{padding:28px;min-height:300px}
+.hero .moon{width:120px;height:120px;right:5%;top:35px}
+.cards{grid-template-columns:repeat(2,1fr)}
+header{padding:12px}
+header a{margin-left:10px}
 }
-header{
- padding:20px;
- background:#15151f;
- border-bottom:1px solid #292936;
- display:flex;
- justify-content:space-between;
- align-items:center;
-}
-.logo{
- color:#b68aff;
- font-size:24px;
- font-weight:bold;
-}
-nav a{
- color:#ddd;
- text-decoration:none;
- margin:8px;
-}
-main{max-width:650px;margin:25px auto;padding:12px}
-.card{
- background:#191923;
- border:1px solid #30303c;
- border-radius:15px;
- padding:18px;
- margin-bottom:18px;
-}
-h2{color:#c49aff}
-input{
- width:100%;
- padding:13px;
- border-radius:10px;
- border:1px solid #444;
- background:#252532;
- color:white;
- margin:10px 0;
-}
-button{
- background:#9555e9;
- color:white;
- border:0;
- border-radius:9px;
- padding:11px 18px;
- cursor:pointer;
-}
-button:hover{background:#7438c5}
-.post-image{
- width:100%;
- height:230px;
- border-radius:10px;
- object-fit:cover;
- background:#292936;
- margin-top:10px;
-}
-.small{color:#aaa;font-size:13px}
-footer{text-align:center;color:#888;padding:25px}
 </style>
 </head>
 <body>
-
 <header>
- <div class="logo">FRIENDS ZONE</div>
- <nav>
-  <a href="#">Home</a>
-  <a href="#">Profile</a>
- </nav>
+ <div class="logo">♛ FRIENDS ZONE</div>
+ <nav><a href="#">Home</a><a href="#features">Features</a></nav>
 </header>
-
+<div class="layout">
+<aside>
+ <div class="brand">♛<br>FZ<br>FRIENDS ZONE</div>
+ <div class="menu">
+  <a class="active" href="#">⌂ Home</a>
+  <a href="#features">◎ Explore</a>
+  <a href="#">▣ Messages</a>
+  <a href="#">♧ Notifications</a>
+  <a href="#">◉ Profile</a>
+  <a href="#">••• More</a>
+ </div>
+</aside>
 <main>
- <div class="card">
-  <h2>Welcome to FRIENDS ZONE</h2>
-  <p>Your world. Your people.</p>
-  <p class="small">Connect • Share • Discover</p>
+ <div class="top">
+  <input class="search" placeholder="⌕ Search friends, posts and more...">
+  <button onclick="location.href='#join'">Get Started →</button>
  </div>
-
- <div class="card">
-  <h3>Create a Post</h3>
-  <input id="postText" placeholder="What's on your mind?">
-  <button onclick="addPost()">Share Post</button>
- </div>
-
- <div id="feed">
-  <div class="card">
-   <h3>FRIENDS ZONE</h3>
-   <p>Welcome to our new social community!</p>
-   <p class="small">First Post</p>
-   <button onclick="likePost(this)">♡ Like</button>
-   <span class="small"> 0 Likes</span>
+ <section class="hero">
+  <div class="moon"></div>
+  <div class="hero-content">
+   <h1>FRIENDS <span>ZONE</span></h1>
+   <h2>Connect. Share. <span style="color:#bd50ff">Enjoy.</span></h2>
+   <p>FRIENDS ZONE is a social community where friends can connect and share.</p>
+   <button id="join" onclick="alert('Registration will be added in the next step!')">♟ Join Now →</button>
+   <button style="background:transparent;border:1px solid #a42aff" onclick="document.getElementById('features').scrollIntoView()">Explore Features</button>
   </div>
- </div>
+ </section>
+ <section class="features" id="features">
+  <h2 class="section-title">Our <span>Features</span></h2>
+  <div class="cards">
+   <div class="feature"><b>♟</b><p>User Registration</p></div>
+   <div class="feature"><b>🔒</b><p>Login</p></div>
+   <div class="feature"><b>◉</b><p>User Profiles</p></div>
+   <div class="feature"><b>♧</b><p>Friends & Followers</p></div>
+   <div class="feature"><b>▧</b><p>Photo Sharing</p></div>
+   <div class="feature"><b>▶</b><p>Video Sharing</p></div>
+   <div class="feature"><b>◷</b><p>Stories</p></div>
+   <div class="feature"><b>▤</b><p>Private Chat</p></div>
+  </div>
+ </section>
+ <footer>© 2026 FRIENDS ZONE • Connect. Share. Enjoy.</footer>
 </main>
-
-<footer>
- © 2026 FRIENDS ZONE. All rights reserved.
-</footer>
-
-<script>
-function addPost(){
- const input=document.getElementById("postText");
- const text=input.value.trim();
- if(!text){
-  alert("Please write something!");
-  return;
- }
- const post=document.createElement("div");
- post.className="card";
- const heading=document.createElement("h3");
- heading.textContent="You";
- const content=document.createElement("p");
- content.textContent=text;
- const button=document.createElement("button");
- button.textContent="♡ Like";
- button.onclick=function(){likePost(button)};
- const count=document.createElement("span");
- count.className="small";
- count.textContent=" 0 Likes";
- post.append(heading,content,button,count);
- document.getElementById("feed").prepend(post);
- input.value="";
-}
-function likePost(button){
- const count=button.nextElementSibling;
- const liked=button.dataset.liked==="true";
- button.dataset.liked=String(!liked);
- button.textContent=liked?"♡ Like":"♥ Liked";
- let number=Number(count.textContent.match(/\d+/)[0]);
- number+=liked?-1:1;
- count.textContent=" "+number+" Likes";
-}
-</script>
+</div>
 </body>
 </html>
